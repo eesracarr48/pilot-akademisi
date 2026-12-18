@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pilot Akademisi yarışması</title>
-<meta name="claude:search" content="Takımlar halinde oynanan, Jeopardy tarzı, üç şıklı kolay havacılık ve uzay bilgi yarışması. Kategoriler ve puanlı kartlardan oluşan bir tahta, soru penceresi, geri sayım ve takım puan tablosu içerir. Projeksiyonda sınıf etkinliği olarak oynanmak üzere pist ve kokpit temalı tasarlanmıştır. Altında çocuklar için ücretsiz havacılık web siteleri listelenir.">
+<meta name="claude:search" content="Takımlar halinde oynanan, Jeopardy tarzı, üç şıklı kolay havacılık ve uzay bilgi yarışması; sürpriz kartlar, oyun kuralları ve tek tuşla oynanan bir uçak mini oyunu içerir. Kategoriler ve puanlı kartlardan oluşan bir tahta, soru penceresi, geri sayım ve takım puan tablosu içerir. Projeksiyonda sınıf etkinliği olarak oynanmak üzere pist ve kokpit temalı tasarlanmıştır. Altında çocuklar için ücretsiz havacılık web siteleri listelenir.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -31,9 +31,33 @@ header p{margin:4px 0 0;max-width:640px;opacity:.95}
   <svg class="pl" viewBox="0 0 260 120" aria-hidden="true"><path d="M10 70 Q90 64 150 62 L230 58 Q250 58 252 64 Q250 70 230 70 L150 72 Q90 74 10 70Z" fill="#fff"/><path d="M120 64 L80 20 L100 20 L160 62Z M120 70 L84 110 L104 110 L160 70Z" fill="#fff"/><path d="M22 66 L8 44 L22 44 L40 66Z" fill="#fff"/><circle cx="226" cy="63" r="4" fill="#1f7ae0"/><path d="M0 92 Q60 88 110 96" stroke="#fff" stroke-width="3" stroke-dasharray="10 8" fill="none" opacity=".6"/></svg>
   <div class="wrap">
     <h1>Pilot Akademisi</h1>
-    <p>Takımlar sırayla bir kart seçer, 3 şıktan birini tahmin eder. Bilirse kartın puanını alır. En çok puanı toplayan takım "Baş Pilot" olur!</p>
+    <p>Sırası gelen takım kart seçer, bütün takımlar A, B ya da C kâğıdını aynı anda kaldırır. Doğru bilen her takım puan alır! En çok puanı toplayan takım "Baş Pilot" olur!</p>
   </div>
 </header>
+
+<style>
+.rules{background:light-dark(#fff,#161c26);padding:22px 0}
+.rules details{max-width:1240px}
+.rules summary{font-size:clamp(24px,3vw,32px);font-weight:800;cursor:pointer;min-height:44px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:12px}
+.rb{border-radius:16px;padding:14px 18px;background:light-dark(#eef5ff,#1d2531)}
+.rb h3{font-size:21px;margin-bottom:6px;color:var(--sky)}
+.rb ol,.rb ul{margin:0;padding-left:22px}.rb li{margin:3px 0}
+.sc{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.sc i{font-style:normal;font-weight:800;padding:0 8px;border-radius:8px;color:#fff;flex:none}
+</style>
+<section class="rules"><div class="wrap"><details open>
+<summary>Oyun kuralları (sunucu okusun)</summary>
+<div class="rg">
+ <div class="rb"><h3>Hazırlık</h3><ul><li>2'şer kişilik 5 takım kurulur.</li><li>Her takıma büyük harflerle <b>A, B, C</b> yazılı 3 kâğıt verilir.</li><li>Sayfa projeksiyona yansıtılır, sunucu bilgisayarı kullanır.</li></ul></div>
+ <div class="rb"><h3>Bir tur</h3><ol><li>Ekranda sırası gelen takım bir kart seçer.</li><li>Soru açılır, 30 saniye boyunca takımlar fısıldaşarak karar verir.</li><li>Sunucu "3-2-1, kaldır!" der. Bütün takımlar kâğıdını <b>aynı anda</b> kaldırır.</li><li>Cevap gösterilir, sunucu doğru bilen takımları işaretleyip "Puanları ver"e basar.</li></ol></div>
+ <div class="rb"><h3>Puanlar</h3><ul><li><b>Doğru bilen her takım</b> kartın puanını alır.</li><li>Kartı seçen takım doğru bilirse <b>+50 bonus</b> alır.</li><li>Yanlış cevap puan kaybettirmez.</li><li>"Kaldır"dan sonra kâğıt değiştirilemez, geç kaldıran puan alamaz.</li></ul></div>
+ <div class="rb"><h3>Sürpriz kartlar</h3>
+  <div class="sc"><i style="background:#2e9be6">Rüzgâr</i><span>Arkadan rüzgâr esti: bu soruda puanlar <b>2 katı</b>.</span></div>
+  <div class="sc"><i style="background:#ff5a1f">Türbülans</i><span>Kartı seçen takım <b>50 puan kaybeder</b>, soru normal devam eder.</span></div>
+  <div class="sc"><i style="background:#2ecc71">Yakıt</i><span>Kartı seçen takım <b>+100 hediye</b> puan alır.</span></div></div>
+ <div class="rb"><h3>Bitiş ve beraberlik</h3><ul><li>Bütün kartlar bitince en çok puanı olan takım <b>Baş Pilot</b> olur.</li><li>Beraberlikte tahmin sorusu sorulur: "Büyük bir yolcu uçağı kaç kişi taşır?" (Cevap: yaklaşık 400–500.) En yakın tahmin kazanır.</li><li><b>Son karar her zaman sunucunundur.</b></li></ul></div>
+ <div class="rb"><h3>Mini oyun: Uçuş görevi</h3><ul><li>Sayfanın altındaki uçak oyunu, ara vermek için.</li><li>Her takımdan bir kişi sırayla oynar, en uzağa giden takım +100 puan alır.</li><li>Sunucu puanı üstteki + düğmeleriyle ekler.</li></ul></div>
+</div></details></div></section>
 
 <style>
 .teams{background:var(--tar);color:#fff;padding:12px 0}
@@ -42,6 +66,7 @@ header p{margin:4px 0 0;max-width:640px;opacity:.95}
 .tm input{background:transparent;border:0;color:#fff;font:700 16px "Baloo 2",sans-serif;width:9em}
 .tm b{font-size:24px;min-width:2.6em;text-align:right;color:var(--c)}
 .tm button{background:#3a414d;color:#fff;width:36px;min-height:36px;padding:0}
+.turn{width:100%;font-size:20px;font-weight:700;color:#ffd9c9}.turn b{color:var(--c)}
 .tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .tools button{background:#3a414d;color:#fff;padding:0 14px;font-size:15px}
 </style>
@@ -54,11 +79,26 @@ main{background:repeating-linear-gradient(90deg,transparent 0 46%,rgba(255,255,2
 .tile{background:#24467a;color:#ffd9c9;font-size:clamp(24px,4vw,42px);font-weight:800;min-height:clamp(64px,11vw,104px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);transition:transform .15s}
 .tile:hover{transform:translateY(-3px);background:#2c5598}
 .tile.used{background:#2a303a;color:#555f6d;box-shadow:none;cursor:default;transform:none}
+.tile.cur{outline:0}
 .tile.used::after{content:"✓";font-size:.6em;margin-left:6px}
 .note{color:#9fb0c6;font-size:14px;margin:12px 0 0}
 @media(max-width:600px){.board{gap:6px}.cat{font-size:13px;padding:6px 4px}}
 </style>
 <main><div class="wrap"><div class="board" id="board"></div><p class="note">İpucu: Projeksiyona yansıtın, tam ekran için tarayıcıda F11. Takım adlarına tıklayıp değiştirebilirsiniz.</p></div></main>
+
+<style>
+.game{background:var(--sky);color:#fff;padding:30px 0 34px}
+.game h2{font-size:clamp(28px,4vw,40px)}
+.game p{margin:4px 0 14px;max-width:700px}
+#cv{width:100%;max-width:1000px;display:block;border-radius:18px;background:#8fd0ff;touch-action:manipulation;cursor:pointer}
+.gs{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:20px;font-weight:700}
+</style>
+<section class="game"><div class="wrap">
+ <h2>Mini oyun: Uçuş görevi</h2>
+ <p>Uçağa tıklayın ya da boşluk tuşuna basın: uçak yükselir. Kulelerin arasındaki boşluktan geçin, her geçiş 1 puan.</p>
+ <canvas id="cv" width="800" height="320" tabindex="0" aria-label="Uçak oyunu, tıklayarak oynayın"></canvas>
+ <div class="gs"><span>Skor: <b id="gsc">0</b></span><span>Rekor: <b id="gbest">0</b></span></div>
+</div></section>
 
 <style>
 .links{padding:34px 0 44px}
@@ -76,28 +116,33 @@ main{background:repeating-linear-gradient(90deg,transparent 0 46%,rgba(255,255,2
 </div></section>
 
 <style>
-dialog{border:0;border-radius:22px;padding:0;width:min(860px,94vw);background:var(--card);color:var(--ink)}
+dialog{border:0;border-radius:22px;padding:0;width:min(860px,94vw);max-height:94vh;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(5,10,20,.75)}
 .qh{background:var(--sky);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .qh b{font-size:22px}
 .tmr{font-size:34px;font-weight:800;min-width:2.2em;text-align:center;background:rgba(0,0,0,.2);border-radius:12px;padding:0 10px}
 .tmr.low{background:var(--acc)}
-.qb{padding:22px 24px}
+.qb{padding:20px 24px}
+.sur{padding:12px 16px;border-radius:14px;color:#fff;font-size:clamp(19px,2.6vw,24px);font-weight:700;margin-bottom:14px;animation:pop .5s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
 .qt{font-size:clamp(22px,3.4vw,34px);font-weight:700;line-height:1.25;margin:0}
-.ans{margin-top:16px;padding:14px 16px;border-radius:14px;background:light-dark(#fff1ea,#2b1a12);border-left:6px solid var(--acc);font-size:clamp(19px,2.6vw,26px)}
-.ans small{display:block;font-size:16px;color:var(--mut);margin-top:4px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.row button{padding:0 16px;font-weight:700}
-.pri{background:var(--acc);color:#fff}.sec{background:light-dark(#e3ebf5,#2a303a);color:var(--ink)}
-.aw{color:#fff;background:var(--c)}
 .opts{display:grid;gap:10px;margin-top:18px}
 .op{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;background:light-dark(#eef3fa,#222a36);font-size:clamp(20px,2.8vw,28px);font-weight:700}
 .op span{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--sky);color:#fff}
 .op.ok{background:#2ecc71;color:#fff}.op.ok span{background:#fff;color:#1d8a4b}
+.ans{margin-top:14px;padding:12px 16px;border-radius:14px;background:light-dark(#fff1ea,#2b1a12);border-left:6px solid var(--acc);font-size:clamp(17px,2.2vw,22px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.row button{padding:0 16px;font-weight:700}
+.row p{width:100%;margin:0;font-weight:700}
+.pri{background:var(--acc);color:#fff}.sec{background:light-dark(#e3ebf5,#2a303a);color:var(--ink)}
+.tg{background:light-dark(#e3ebf5,#2a303a);color:var(--ink);border:3px solid var(--c)}
+.tg[aria-pressed=true]{background:var(--c);color:#fff}
+.tg[aria-pressed=true]::before{content:"✓ "}
 </style>
 <dialog id="dlg">
   <div class="qh"><b id="qcat"></b><div class="tmr" id="tmr">30</div></div>
   <div class="qb">
+    <div id="sur"></div>
     <p class="qt" id="qtext"></p>
     <div class="opts" id="opts"></div>
     <div class="ans" id="ans" hidden></div>
@@ -108,7 +153,7 @@ dialog::backdrop{background:rgba(5,10,20,.75)}
 
 <script>
 {
-const COLORS=['#ff5a1f','#3aa0ff','#2ecc71','#f5c518','#c86bfa'];
+const COLORS=['#ff5a1f','#3aa0ff','#2ecc71','#f5c518','#c86bfa','#ff7eb6','#00c2c7','#b0b0b0'];
 const CATS=[
  {n:'Kuşlar ve uçuş',q:[
   ['İnsanlar uçmayı en çok hangi hayvanı izleyerek hayal etti?',['Kuş','Balık','Kedi'],0,'Kuşların kanatları, uçak kanatlarına ilham verdi.'],
@@ -141,12 +186,17 @@ const LINKS=[
  ['NASA Space Place','https://spaceplace.nasa.gov/menu/play/','NASA\'nın çocuklar için oyunları: Mars gezgini kodlama oyunu, CubeSat (uydu) yapma oyunu ve daha fazlası.','İngilizce ama oyunlar görsel. Takım halinde oynanabilir.'],
  ['Fold \'N Fly','https://www.foldnfly.com','Adım adım çizimli ve videolu kâğıt uçak katlama rehberi; menzil ve havada kalma süresine göre filtrelenebilir.','Görev: Her takım bir model seçsin, katlasın ve uçuş yarışması yapsın.']
 ];
-let S={teams:[1,2,3,4,5].map(i=>({n:i+'. Filo',s:0})),used:[],log:[]};
+const SUR={wind:['#2e9be6','Rüzgâr arkadan esti! Bu soruda puanlar 2 katı!'],turb:['#ff5a1f','Türbülans! Kartı seçen takım 50 puan kaybetti.'],fuel:['#2ecc71','Yakıt ikmali! Kartı seçen takıma +100 hediye puan!']};
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const save=()=>{try{localStorage.setItem('pilotAk',JSON.stringify(S))}catch(e){}};
+function newSur(){const ids=[];CATS.forEach((c,ci)=>c.q.forEach((_,r)=>ids.push(ci+'-'+r)));for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}const o={};['wind','wind','turb','fuel'].forEach((t,i)=>o[ids[i]]=t);return o}
+let S={teams:[1,2,3,4,5].map(i=>({n:i+'. Filo',s:0})),used:[],log:[],turn:0,sur:newSur(),best:0};
+const save=()=>{try{localStorage.setItem('pilotAk2',JSON.stringify(S))}catch(e){}};
+const col=i=>COLORS[i%COLORS.length];
 function renderTeams(){
- $('teams').innerHTML=S.teams.map((t,i)=>`<div class="tm" style="--c:${COLORS[i%5]}"><input id="tn${i}" value="${esc(t.n)}" aria-label="Takım adı ${i+1}"><b>${t.s}</b><button data-adj="${i}" data-v="-50" aria-label="50 puan çıkar">−</button><button data-adj="${i}" data-v="50" aria-label="50 puan ekle">+</button></div>`).join('')+
+ const t=S.teams[S.turn%S.teams.length];
+ $('teams').innerHTML=`<div class="turn" style="--c:${col(S.turn)}">${S.used.length>=20?'Oyun bitti! Baş Pilot: <b>'+esc([...S.teams].sort((a,b)=>b.s-a.s)[0].n)+'</b>':'Sıra: <b>'+esc(t.n)+'</b> kart seçiyor'}</div>`+
+ S.teams.map((t,i)=>`<div class="tm" style="--c:${col(i)}"><input id="tn${i}" value="${esc(t.n)}" aria-label="Takım adı ${i+1}"><b>${t.s}</b><button data-adj="${i}" data-v="-50" aria-label="50 puan çıkar">−</button><button data-adj="${i}" data-v="50" aria-label="50 puan ekle">+</button></div>`).join('')+
  `<div class="tools"><button id="undo">Geri al</button><button id="addT">+ Takım</button><button id="reset">Yeni oyun</button></div>`;
 }
 function renderBoard(){
@@ -158,19 +208,22 @@ function render(){renderTeams();renderBoard();save()}
 $('links').innerHTML=LINKS.map(l=>`<div class="lk"><h3><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></h3><p>${l[2]}</p><small>${l[3]}</small></div>`).join('');
 let cur=null,tick=null,left=30;
 function stopT(){clearInterval(tick);tick=null}
-function startT(){stopT();left=30;$('tmr').textContent=left;$('tmr').classList.remove('low');tick=setInterval(()=>{left--;$('tmr').textContent=Math.max(left,0);if(left<=10)$('tmr').classList.add('low');if(left<=0){stopT();showAns()}},1000)}
+function startT(){stopT();left=30;$('tmr').textContent=left;$('tmr').classList.remove('low');tick=setInterval(()=>{left--;$('tmr').textContent=Math.max(left,0);if(left<=10)$('tmr').classList.add('low');if(left<=0){stopT();$('tmr').textContent='Kaldır!'}},1000)}
 function openQ(id){
- const[ci,r]=id.split('-').map(Number),q=CATS[ci].q[r];cur={id,pts:(r+1)*100,q};
+ const[ci,r]=id.split('-').map(Number),q=CATS[ci].q[r],sur=S.sur[id],pk=S.turn%S.teams.length;
+ cur={id,pts:(r+1)*100*(sur==='wind'?2:1),q,pk,pre:0,sur};
+ if(sur==='turb')cur.pre=-50;if(sur==='fuel')cur.pre=100;
+ $('sur').innerHTML=sur?`<div class="sur" style="background:${SUR[sur][0]}">${SUR[sur][1]}</div>`:'';
  $('qcat').textContent=CATS[ci].n+' · '+cur.pts+' puan';$('qtext').textContent=q[0];
  $('opts').innerHTML=q[1].map((o,i)=>`<div class="op" id="op${i}"><span>${'ABC'[i]}</span>${esc(o)}</div>`).join('');
  $('ans').hidden=true;$('award').hidden=true;
- $('ctrl').innerHTML='<button class="pri" id="show">Cevabı göster</button><button class="sec" id="rst">Süreyi yeniden başlat</button><button class="sec" id="cls">Kapat (kart açık kalsın)</button>';
+ $('ctrl').innerHTML='<button class="pri" id="show">Cevabı göster</button><button class="sec" id="rst">Süreyi yeniden başlat</button><button class="sec" id="cls">Vazgeç</button>';
  $('dlg').showModal();startT();
 }
 function showAns(){
  stopT();const q=cur.q;$('op'+q[2]).classList.add('ok');$('ans').innerHTML='<b>Biliyor muydunuz?</b> '+esc(q[3]);$('ans').hidden=false;
  $('ctrl').innerHTML='';$('award').hidden=false;
- $('award').innerHTML=S.teams.map((t,i)=>`<button class="aw" style="--c:${COLORS[i%5]}" data-aw="${i}">${esc(t.n)} +${cur.pts}</button>`).join('')+'<button class="sec" data-aw="-1">Kimse bilemedi</button>';
+ $('award').innerHTML='<p>Doğru bilen takımları işaretleyin:</p>'+S.teams.map((t,i)=>`<button class="tg" style="--c:${col(i)}" data-tg="${i}" aria-pressed="false">${esc(t.n)}${i===cur.pk?' (seçen)':''}</button>`).join('')+'<button class="pri" id="give">Puanları ver</button>';
 }
 function close(){stopT();$('dlg').close();cur=null}
 document.addEventListener('click',e=>{
@@ -179,15 +232,70 @@ document.addEventListener('click',e=>{
  else if(b.id==='show')showAns();
  else if(b.id==='rst')startT();
  else if(b.id==='cls')close();
- else if(b.dataset.aw!==undefined){const i=+b.dataset.aw;if(i>=0){S.teams[i].s+=cur.pts;S.log.push({t:i,v:cur.pts,q:cur.id})}else S.log.push({t:-1,v:0,q:cur.id});S.used.push(cur.id);close();render()}
- else if(b.dataset.adj!==undefined){const i=+b.dataset.adj,v=+b.dataset.v;S.teams[i].s+=v;S.log.push({t:i,v});render()}
- else if(b.id==='undo'){const l=S.log.pop();if(!l)return;if(l.t>=0)S.teams[l.t].s-=l.v;if(l.q)S.used=S.used.filter(x=>x!==l.q);render()}
- else if(b.id==='addT'){if(S.teams.length<8){S.teams.push({n:(S.teams.length+1)+'. Filo',s:0});render()}}
- else if(b.id==='reset'){S.teams.forEach(t=>t.s=0);S.used=[];S.log=[];render()}
+ else if(b.dataset.tg!==undefined)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+ else if(b.id==='give'){
+  const d=S.teams.map(()=>0);d[cur.pk]+=cur.pre;
+  document.querySelectorAll('[data-tg]').forEach(x=>{if(x.getAttribute('aria-pressed')==='true'){const i=+x.dataset.tg;d[i]+=cur.pts+(i===cur.pk?50:0)}});
+  d.forEach((v,i)=>S.teams[i].s+=v);S.log.push({d,q:cur.id});S.used.push(cur.id);S.turn=(S.turn+1)%S.teams.length;close();render()}
+ else if(b.dataset.adj!==undefined){const d=S.teams.map(()=>0);d[+b.dataset.adj]=+b.dataset.v;d.forEach((v,i)=>S.teams[i].s+=v);S.log.push({d});render()}
+ else if(b.id==='undo'){const l=S.log.pop();if(!l)return;l.d.forEach((v,i)=>{if(S.teams[i])S.teams[i].s-=v});if(l.q){S.used=S.used.filter(x=>x!==l.q);S.turn=(S.turn-1+S.teams.length)%S.teams.length}render()}
+ else if(b.id==='addT'){if(S.teams.length<8){S.teams.push({n:(S.teams.length+1)+'. Filo',s:0});S.log.forEach(l=>l.d.push(0));render()}}
+ else if(b.id==='reset'){S.teams.forEach(t=>t.s=0);S.used=[];S.log=[];S.turn=0;S.sur=newSur();render()}
 });
 document.addEventListener('input',e=>{const m=e.target.id.match(/^tn(\d+)$/);if(m){S.teams[+m[1]].n=e.target.value;save()}});
 $('dlg').addEventListener('cancel',()=>stopT());
-const start=d=>{if(d&&d.teams)S=d;else{try{const x=JSON.parse(localStorage.getItem('pilotAk'));if(x&&x.teams)S=x}catch(e){}}render()};
+
+/* mini oyun */
+const cv=$('cv'),cx=cv.getContext('2d'),W=800,H=320;
+let G={st:'ready',y:H/2,v:0,obs:[],f:0,sp:0,sc:0},raf=0,last=0;
+const clouds=[[80,50],[330,80],[600,40],[720,110]];
+const GAP=150,GR=.16,FL=-3.9,SPD=2.1,PX=140;
+function flap(){if(G.st!=='run'){G={st:'run',y:H/2,v:0,obs:[],f:0,sp:60,sc:0};$('gsc').textContent=0;cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(step)}G.v=FL}
+function step(t){
+ const k=last?Math.min((t-last)/16.67,3):1;last=t;
+ G.f+=k;G.v=Math.min(G.v+GR*k,5);G.y+=G.v*k;
+ G.sp+=k;if(G.sp>=140){G.sp=0;G.obs.push({x:W,g:60+Math.random()*(H-GAP-100),p:0})}
+ G.obs.forEach(o=>o.x-=SPD*k);G.obs=G.obs.filter(o=>o.x>-70);
+ for(const o of G.obs){if(!o.p&&o.x+60<PX-40){o.p=1;G.sc++;$('gsc').textContent=G.sc}
+  if(o.x<PX+40&&o.x+60>PX-40&&(G.y-11<o.g||G.y+12>o.g+GAP))G.st='over'}
+ if(G.y<16){G.y=16;G.v=0}if(G.y>H-34)G.st='over';
+ if(G.st==='over'&&G.sc>(S.best||0)){S.best=G.sc;$('gbest').textContent=S.best;save()}
+ draw();if(G.st==='run')raf=requestAnimationFrame(step);
+}
+function plane(){
+ const c=cx;
+ // dikey kuyruk
+ c.fillStyle='#ff5a1f';c.beginPath();c.moveTo(-30,-3);c.lineTo(-40,-24);c.lineTo(-30,-24);c.lineTo(-14,-3);c.fill();
+ // gövde
+ c.fillStyle='#fff';c.strokeStyle='#24467a';c.lineWidth=1.5;
+ c.beginPath();c.moveTo(-38,-4);c.lineTo(20,-7);c.quadraticCurveTo(38,-6,40,1);c.quadraticCurveTo(36,7,20,7);c.lineTo(-30,6);c.quadraticCurveTo(-40,4,-38,-4);c.fill();c.stroke();
+ // gövde şeridi
+ c.fillStyle='#3aa0ff';c.fillRect(-32,1,52,2.5);
+ // pencereler
+ c.fillStyle='#24467a';for(let x=-22;x<20;x+=6){c.beginPath();c.arc(x,-2,1.4,0,7);c.fill()}
+ // kokpit camı
+ c.beginPath();c.moveTo(30,-5);c.quadraticCurveTo(36,-4,37,-1);c.lineTo(30,-1);c.fill();
+ // yatay stabilizer
+ c.fillStyle='#d8dde4';c.beginPath();c.moveTo(-34,1);c.lineTo(-44,6);c.lineTo(-38,6);c.lineTo(-26,2);c.fill();
+ // kanat (yan görünüş, aşağı-geriye)
+ c.fillStyle='#c9d3df';c.beginPath();c.moveTo(4,3);c.lineTo(-14,15);c.lineTo(-6,15);c.lineTo(14,4);c.fill();
+ // motor
+ c.fillStyle='#8a97a8';c.beginPath();c.ellipse(-1,10,6,3,0,0,7);c.fill();
+}
+function draw(){
+ cx.fillStyle='#8fd0ff';cx.fillRect(0,0,W,H);
+ cx.fillStyle='rgba(255,255,255,.85)';clouds.forEach(([x,y])=>{const X=((x-G.f*.5)%(W+120)+W+120)%(W+120)-60;cx.beginPath();cx.arc(X,y,18,0,7);cx.arc(X+20,y-8,22,0,7);cx.arc(X+42,y,18,0,7);cx.fill()});
+ cx.fillStyle='#4f8a3c';cx.fillRect(0,H-20,W,20);
+ G.obs.forEach(o=>{cx.fillStyle='#d8dde4';cx.fillRect(o.x,0,60,o.g);cx.fillRect(o.x,o.g+GAP,60,H-o.g-GAP);cx.fillStyle='#ff5a1f';cx.fillRect(o.x-4,o.g-14,68,14);cx.fillRect(o.x-4,o.g+GAP,68,14);cx.fillStyle='#24467a';for(let k=12;k<o.g-20;k+=26)cx.fillRect(o.x+14,k,32,10);for(let k=o.g+GAP+25;k<H-30;k+=26)cx.fillRect(o.x+14,k,32,10)});
+ cx.save();cx.translate(PX,G.y);cx.rotate(Math.max(-.35,Math.min(.4,G.v/12)));cx.scale(1.35,1.35);plane();cx.restore();
+ cx.fillStyle='#0f1a2a';cx.font='700 26px "Baloo 2",sans-serif';cx.textAlign='center';
+ if(G.st==='ready')cx.fillText('Başlamak için tıkla ya da boşluğa bas',W/2,H/2+70);
+ if(G.st==='over')cx.fillText('Düştün! Skor: '+G.sc+'  ·  Tekrar için tıkla',W/2,H/2+70);
+}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.focus();flap()});
+cv.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();flap()}});
+
+const start=d=>{if(d&&d.teams)S=d;else{try{const x=JSON.parse(localStorage.getItem('pilotAk2'));if(x&&x.teams)S=x}catch(e){}}if(!S.sur)S.sur=newSur();$('gbest').textContent=S.best||0;render();draw()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
