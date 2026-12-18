@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilot Akademisi yarışması</title>
+<meta name="claude:search" content="Takımlar halinde oynanan, Jeopardy tarzı, üç şıklı kolay havacılık ve uzay bilgi yarışması. Kategoriler ve puanlı kartlardan oluşan bir tahta, soru penceresi, geri sayım ve takım puan tablosu içerir. Projeksiyonda sınıf etkinliği olarak oynanmak üzere pist ve kokpit temalı tasarlanmıştır. Altında çocuklar için ücretsiz havacılık web siteleri listelenir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eaf4ff,#0d1117);--sky:light-dark(#1f7ae0,#1a5fb4);--tar:#1b1f26;--ink:light-dark(#0f1a2a,#e8eef7);--card:light-dark(#fff,#161c26);--acc:#ff5a1f;--mut:light-dark(#4b5b70,#9fb0c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sky);color:#fff;padding:22px 0 18px;position:relative;overflow:hidden}
+header svg.pl{position:absolute;right:-20px;top:6px;width:260px;opacity:.9}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:4px 0 0;max-width:640px;opacity:.95}
+</style>
+<header>
+  <svg class="pl" viewBox="0 0 260 120" aria-hidden="true"><path d="M10 70 Q90 64 150 62 L230 58 Q250 58 252 64 Q250 70 230 70 L150 72 Q90 74 10 70Z" fill="#fff"/><path d="M120 64 L80 20 L100 20 L160 62Z M120 70 L84 110 L104 110 L160 70Z" fill="#fff"/><path d="M22 66 L8 44 L22 44 L40 66Z" fill="#fff"/><circle cx="226" cy="63" r="4" fill="#1f7ae0"/><path d="M0 92 Q60 88 110 96" stroke="#fff" stroke-width="3" stroke-dasharray="10 8" fill="none" opacity=".6"/></svg>
+  <div class="wrap">
+    <h1>Pilot Akademisi</h1>
+    <p>Takımlar sırayla bir kart seçer, 3 şıktan birini tahmin eder. Bilirse kartın puanını alır. En çok puanı toplayan takım "Baş Pilot" olur!</p>
+  </div>
+</header>
+
+<style>
+.teams{background:var(--tar);color:#fff;padding:12px 0}
+.teams .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tm{display:flex;align-items:center;gap:6px;background:#2a303a;border-radius:14px;padding:6px 8px 6px 12px;border-bottom:4px solid var(--c)}
+.tm input{background:transparent;border:0;color:#fff;font:700 16px "Baloo 2",sans-serif;width:9em}
+.tm b{font-size:24px;min-width:2.6em;text-align:right;color:var(--c)}
+.tm button{background:#3a414d;color:#fff;width:36px;min-height:36px;padding:0}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tools button{background:#3a414d;color:#fff;padding:0 14px;font-size:15px}
+</style>
+<section class="teams"><div class="wrap" id="teams"></div></section>
+
+<style>
+main{background:repeating-linear-gradient(90deg,transparent 0 46%,rgba(255,255,255,.07) 46% 54%,transparent 54% 100%) center/120px 100% ,var(--tar);padding:18px 0 28px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cat{background:var(--acc);color:#fff;border-radius:12px;padding:10px 8px;text-align:center;font-weight:800;font-size:clamp(14px,1.8vw,19px);display:flex;align-items:center;justify-content:center;min-height:64px}
+.tile{background:#24467a;color:#ffd9c9;font-size:clamp(24px,4vw,42px);font-weight:800;min-height:clamp(64px,11vw,104px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.tile:hover{transform:translateY(-3px);background:#2c5598}
+.tile.used{background:#2a303a;color:#555f6d;box-shadow:none;cursor:default;transform:none}
+.tile.used::after{content:"✓";font-size:.6em;margin-left:6px}
+.note{color:#9fb0c6;font-size:14px;margin:12px 0 0}
+@media(max-width:600px){.board{gap:6px}.cat{font-size:13px;padding:6px 4px}}
+</style>
+<main><div class="wrap"><div class="board" id="board"></div><p class="note">İpucu: Projeksiyona yansıtın, tam ekran için tarayıcıda F11. Takım adlarına tıklayıp değiştirebilirsiniz.</p></div></main>
+
+<style>
+.links{padding:34px 0 44px}
+.links h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.links>div>p{color:var(--mut);margin:0 0 18px;max-width:680px}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.lk{background:var(--card);border-radius:16px;padding:16px 18px;border-left:6px solid var(--sky)}
+.lk h3{font-size:22px}.lk h3 a{color:var(--sky);text-decoration:none}.lk h3 a:hover{text-decoration:underline}
+.lk p{margin:6px 0 0;font-size:16px}.lk small{display:block;color:var(--mut);margin-top:6px;font-size:14px}
+</style>
+<section class="links"><div class="wrap">
+  <h2>Ekstra uçuş görevleri</h2>
+  <p>Yarışmadan sonra ya da arada oynanabilecek ücretsiz siteler. Hepsi tarayıcıda açılıyor, kurulum gerektirmiyor.</p>
+  <div class="lg" id="links"></div>
+</div></section>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;width:min(860px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,20,.75)}
+.qh{background:var(--sky);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qh b{font-size:22px}
+.tmr{font-size:34px;font-weight:800;min-width:2.2em;text-align:center;background:rgba(0,0,0,.2);border-radius:12px;padding:0 10px}
+.tmr.low{background:var(--acc)}
+.qb{padding:22px 24px}
+.qt{font-size:clamp(22px,3.4vw,34px);font-weight:700;line-height:1.25;margin:0}
+.ans{margin-top:16px;padding:14px 16px;border-radius:14px;background:light-dark(#fff1ea,#2b1a12);border-left:6px solid var(--acc);font-size:clamp(19px,2.6vw,26px)}
+.ans small{display:block;font-size:16px;color:var(--mut);margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.row button{padding:0 16px;font-weight:700}
+.pri{background:var(--acc);color:#fff}.sec{background:light-dark(#e3ebf5,#2a303a);color:var(--ink)}
+.aw{color:#fff;background:var(--c)}
+.opts{display:grid;gap:10px;margin-top:18px}
+.op{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;background:light-dark(#eef3fa,#222a36);font-size:clamp(20px,2.8vw,28px);font-weight:700}
+.op span{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--sky);color:#fff}
+.op.ok{background:#2ecc71;color:#fff}.op.ok span{background:#fff;color:#1d8a4b}
+</style>
+<dialog id="dlg">
+  <div class="qh"><b id="qcat"></b><div class="tmr" id="tmr">30</div></div>
+  <div class="qb">
+    <p class="qt" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <div class="ans" id="ans" hidden></div>
+    <div class="row" id="ctrl"></div>
+    <div class="row" id="award" hidden></div>
+  </div>
+</dialog>
+
+<script>
+{
+const COLORS=['#ff5a1f','#3aa0ff','#2ecc71','#f5c518','#c86bfa'];
+const CATS=[
+ {n:'Kuşlar ve uçuş',q:[
+  ['İnsanlar uçmayı en çok hangi hayvanı izleyerek hayal etti?',['Kuş','Balık','Kedi'],0,'Kuşların kanatları, uçak kanatlarına ilham verdi.'],
+  ['Bu kuşlardan hangisi uçamaz?',['Serçe','Penguen','Kartal'],1,'Penguenler kanatlarını suda yüzmek için kullanır.'],
+  ['Geceleri uçup avlanmasıyla bilinen kuş hangisi?',['Baykuş','Tavuk','Güvercin'],0,'Baykuş kanatları neredeyse hiç ses çıkarmaz.'],
+  ['Dalışta dünyanın en hızlı kuşu hangisi?',['Gökdoğan','Papağan','Ördek'],0,'Dalarken saatte 300 km\'yi geçebilir, otomobilden hızlı!']]},
+ {n:'Uçaklar',q:[
+  ['Uçağı kullanan kişiye ne denir?',['Pilot','Makinist','Kaptan şoför'],0,'Büyük uçaklarda genelde iki pilot olur.'],
+  ['Uçakların kalkıp indiği uzun yolun adı ne?',['Otoban','Pist','Rıhtım'],1,'Büyük pistler 3–4 km uzunluğunda olabilir.'],
+  ['Uçağın hangi parçası onu havada tutar?',['Tekerlekler','Pencereler','Kanatlar'],2,'Kanat havayı aşağı iter, hava da kanadı yukarı iter.'],
+  ['Uçaklara "kalkabilirsin" diyen kişiler nerede çalışır?',['Kontrol kulesi','Bagaj bölümü','Bilet gişesi'],0,'Bu kişilere hava trafik kontrolörü denir.']]},
+ {n:'Uzay',q:[
+  ['Geceleri gördüğümüz, Dünya\'nın etrafında dönen gök cismi hangisi?',['Güneş','Ay','Mars'],1,'Ay, Dünya\'nın etrafını yaklaşık bir ayda döner.'],
+  ['"Kızıl Gezegen" diye bilinen gezegen hangisi?',['Venüs','Neptün','Mars'],2,'Rengi, toprağındaki pas gibi demirden gelir.'],
+  ['Astronotları uzaya götüren araca ne denir?',['Roket','Denizaltı','Teleferik'],0,'Roket gazı geriye püskürtür, kendisi ileri gider.'],
+  ['Uzaya giden ilk Türk astronot kimdir?',['Sabiha Gökçen','Alper Gezeravcı','Hezarfen Ahmed'],1,'2024\'te Uluslararası Uzay İstasyonu\'na gitti.']]},
+ {n:'Ünlü uçucular',q:[
+  ['Galata Kulesi\'nden kanat takıp uçtuğu anlatılan kişi kim?',['Nasreddin Hoca','Hezarfen Ahmed','Keloğlan'],1,'Hikâyeye göre Üsküdar\'a kadar süzülmüş.'],
+  ['İstanbul\'da bir havalimanına adı verilen kadın pilot kim?',['Sabiha Gökçen','Halide Edip','Fatma Aliye'],0,'Dünyanın ilk kadın savaş pilotu kabul edilir.'],
+  ['İlk motorlu uçağı uçuran ünlü kardeşler kimlerdir?',['Grimm kardeşler','Wright kardeşler','Mario kardeşler'],1,'1903\'teki ilk uçuşları sadece 12 saniye sürdü!'],
+  ['Sıcak hava balonu nasıl yükselir?',['İçindeki pervaneyle','İçindeki mıknatısla','Isınan havayla'],2,'Sıcak hava, soğuk havadan hafiftir ve yükselir.']]},
+ {n:'Tahmin et!',q:[
+  ['Uçaklardaki "kara kutu" aslında hangi renk?',['Siyah','Turuncu','Mor'],1,'Kaza sonrası kolay bulunsun diye turuncudur.'],
+  ['Pilotlar telsizden yardım isterken ne der?',['Mayday','Merhaba','Tamam'],0,'Üç kez söylenir: "Mayday, mayday, mayday!"'],
+  ['Yolcu uçakları yaklaşık ne kadar yüksekte uçar?',['100 metre','10 kilometre','1000 kilometre'],1,'Everest Dağı\'ndan bile daha yüksekte!'],
+  ['Kâğıt uçağınız hep burnunun üstüne düşüyor. Ne yaparsınız?',['Arka ucu yukarı bükerim','Daha sert fırlatırım','Kanatları ıslatırım'],0,'Arka uç yukarı bükülünce uçağın burnu kalkar. Hemen deneyin!']]}
+];
+const LINKS=[
+ ['GeoFS','https://www.geo-fs.com','Tarayıcıda çalışan ücretsiz uçuş simülatörü: gerçek uydu haritaları üzerinde uçak uçurulur.','Görev: Herkes sırayla kalkış yapıp okulun ya da şehrin üzerinden geçsin. Tuşlar: ok tuşları ve gaz için PgUp/PgDn.'],
+ ['NASA Space Place','https://spaceplace.nasa.gov/menu/play/','NASA\'nın çocuklar için oyunları: Mars gezgini kodlama oyunu, CubeSat (uydu) yapma oyunu ve daha fazlası.','İngilizce ama oyunlar görsel. Takım halinde oynanabilir.'],
+ ['Fold \'N Fly','https://www.foldnfly.com','Adım adım çizimli ve videolu kâğıt uçak katlama rehberi; menzil ve havada kalma süresine göre filtrelenebilir.','Görev: Her takım bir model seçsin, katlasın ve uçuş yarışması yapsın.']
+];
+let S={teams:[1,2,3,4,5].map(i=>({n:i+'. Filo',s:0})),used:[],log:[]};
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem('pilotAk',JSON.stringify(S))}catch(e){}};
+function renderTeams(){
+ $('teams').innerHTML=S.teams.map((t,i)=>`<div class="tm" style="--c:${COLORS[i%5]}"><input id="tn${i}" value="${esc(t.n)}" aria-label="Takım adı ${i+1}"><b>${t.s}</b><button data-adj="${i}" data-v="-50" aria-label="50 puan çıkar">−</button><button data-adj="${i}" data-v="50" aria-label="50 puan ekle">+</button></div>`).join('')+
+ `<div class="tools"><button id="undo">Geri al</button><button id="addT">+ Takım</button><button id="reset">Yeni oyun</button></div>`;
+}
+function renderBoard(){
+ let h=CATS.map(c=>`<div class="cat">${c.n}</div>`).join('');
+ for(let r=0;r<4;r++)CATS.forEach((c,ci)=>{const id=ci+'-'+r,u=S.used.includes(id);h+=`<button class="tile${u?' used':''}" data-q="${id}" ${u?'disabled':''} aria-label="${c.n} ${(r+1)*100} puan">${(r+1)*100}</button>`});
+ $('board').innerHTML=h;
+}
+function render(){renderTeams();renderBoard();save()}
+$('links').innerHTML=LINKS.map(l=>`<div class="lk"><h3><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></h3><p>${l[2]}</p><small>${l[3]}</small></div>`).join('');
+let cur=null,tick=null,left=30;
+function stopT(){clearInterval(tick);tick=null}
+function startT(){stopT();left=30;$('tmr').textContent=left;$('tmr').classList.remove('low');tick=setInterval(()=>{left--;$('tmr').textContent=Math.max(left,0);if(left<=10)$('tmr').classList.add('low');if(left<=0){stopT();showAns()}},1000)}
+function openQ(id){
+ const[ci,r]=id.split('-').map(Number),q=CATS[ci].q[r];cur={id,pts:(r+1)*100,q};
+ $('qcat').textContent=CATS[ci].n+' · '+cur.pts+' puan';$('qtext').textContent=q[0];
+ $('opts').innerHTML=q[1].map((o,i)=>`<div class="op" id="op${i}"><span>${'ABC'[i]}</span>${esc(o)}</div>`).join('');
+ $('ans').hidden=true;$('award').hidden=true;
+ $('ctrl').innerHTML='<button class="pri" id="show">Cevabı göster</button><button class="sec" id="rst">Süreyi yeniden başlat</button><button class="sec" id="cls">Kapat (kart açık kalsın)</button>';
+ $('dlg').showModal();startT();
+}
+function showAns(){
+ stopT();const q=cur.q;$('op'+q[2]).classList.add('ok');$('ans').innerHTML='<b>Biliyor muydunuz?</b> '+esc(q[3]);$('ans').hidden=false;
+ $('ctrl').innerHTML='';$('award').hidden=false;
+ $('award').innerHTML=S.teams.map((t,i)=>`<button class="aw" style="--c:${COLORS[i%5]}" data-aw="${i}">${esc(t.n)} +${cur.pts}</button>`).join('')+'<button class="sec" data-aw="-1">Kimse bilemedi</button>';
+}
+function close(){stopT();$('dlg').close();cur=null}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.q)openQ(b.dataset.q);
+ else if(b.id==='show')showAns();
+ else if(b.id==='rst')startT();
+ else if(b.id==='cls')close();
+ else if(b.dataset.aw!==undefined){const i=+b.dataset.aw;if(i>=0){S.teams[i].s+=cur.pts;S.log.push({t:i,v:cur.pts,q:cur.id})}else S.log.push({t:-1,v:0,q:cur.id});S.used.push(cur.id);close();render()}
+ else if(b.dataset.adj!==undefined){const i=+b.dataset.adj,v=+b.dataset.v;S.teams[i].s+=v;S.log.push({t:i,v});render()}
+ else if(b.id==='undo'){const l=S.log.pop();if(!l)return;if(l.t>=0)S.teams[l.t].s-=l.v;if(l.q)S.used=S.used.filter(x=>x!==l.q);render()}
+ else if(b.id==='addT'){if(S.teams.length<8){S.teams.push({n:(S.teams.length+1)+'. Filo',s:0});render()}}
+ else if(b.id==='reset'){S.teams.forEach(t=>t.s=0);S.used=[];S.log=[];render()}
+});
+document.addEventListener('input',e=>{const m=e.target.id.match(/^tn(\d+)$/);if(m){S.teams[+m[1]].n=e.target.value;save()}});
+$('dlg').addEventListener('cancel',()=>stopT());
+const start=d=>{if(d&&d.teams)S=d;else{try{const x=JSON.parse(localStorage.getItem('pilotAk'));if(x&&x.teams)S=x}catch(e){}}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
