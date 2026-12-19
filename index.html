@@ -55,7 +55,7 @@ header p{margin:4px 0 0;max-width:640px;opacity:.95}
   <div class="sc"><i style="background:#2e9be6">Rüzgâr</i><span>Arkadan rüzgâr esti: bu soruda puanlar <b>2 katı</b>.</span></div>
   <div class="sc"><i style="background:#ff5a1f">Türbülans</i><span>Kartı seçen takım <b>50 puan kaybeder</b>, soru normal devam eder.</span></div>
   <div class="sc"><i style="background:#2ecc71">Yakıt</i><span>Kartı seçen takım <b>+100 hediye</b> puan alır.</span></div></div>
- <div class="rb"><h3>Bitiş ve beraberlik</h3><ul><li>Bütün kartlar bitince en çok puanı olan takım <b>Baş Pilot</b> olur.</li><li>Beraberlikte tahmin sorusu sorulur: "Büyük bir yolcu uçağı kaç kişi taşır?" (Cevap: yaklaşık 400–500.) En yakın tahmin kazanır.</li><li><b>Son karar her zaman sunucunundur.</b></li></ul></div>
+ <div class="rb"><h3>Bitiş ve beraberlik</h3><ul><li>500 ve üstü kartlar daha zordur; 700–900 arası havacılık tarihinin ünlü olaylarıdır.</li><li>Bütün kartlar bitince en çok puanı olan takım <b>Baş Pilot</b> olur.</li><li>Beraberlikte tahmin sorusu sorulur: "Büyük bir yolcu uçağı kaç kişi taşır?" (Cevap: yaklaşık 400–500.) En yakın tahmin kazanır.</li><li><b>Son karar her zaman sunucunundur.</b></li></ul></div>
  <div class="rb"><h3>Mini oyun: Uçuş görevi</h3><ul><li>Sayfanın altındaki uçak oyunu, ara vermek için.</li><li>Her takımdan bir kişi sırayla oynar, en uzağa giden takım +100 puan alır.</li><li>Sunucu puanı üstteki + düğmeleriyle ekler.</li></ul></div>
 </div></details></div></section>
 
@@ -74,9 +74,9 @@ header p{margin:4px 0 0;max-width:640px;opacity:.95}
 
 <style>
 main{background:repeating-linear-gradient(90deg,transparent 0 46%,rgba(255,255,255,.07) 46% 54%,transparent 54% 100%) center/120px 100% ,var(--tar);padding:18px 0 28px}
-.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .cat{background:var(--acc);color:#fff;border-radius:12px;padding:10px 8px;text-align:center;font-weight:800;font-size:clamp(14px,1.8vw,19px);display:flex;align-items:center;justify-content:center;min-height:64px}
-.tile{background:#24467a;color:#ffd9c9;font-size:clamp(24px,4vw,42px);font-weight:800;min-height:clamp(64px,11vw,104px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.tile{background:#24467a;color:#ffd9c9;font-size:clamp(20px,3vw,34px);font-weight:800;min-height:clamp(44px,5.6vw,64px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);transition:transform .15s}
 .tile:hover{transform:translateY(-3px);background:#2c5598}
 .tile.used{background:#2a303a;color:#555f6d;box-shadow:none;cursor:default;transform:none}
 .tile.cur{outline:0}
@@ -186,6 +186,44 @@ const LINKS=[
  ['NASA Space Place','https://spaceplace.nasa.gov/menu/play/','NASA\'nın çocuklar için oyunları: Mars gezgini kodlama oyunu, CubeSat (uydu) yapma oyunu ve daha fazlası.','İngilizce ama oyunlar görsel. Takım halinde oynanabilir.'],
  ['Fold \'N Fly','https://www.foldnfly.com','Adım adım çizimli ve videolu kâğıt uçak katlama rehberi; menzil ve havada kalma süresine göre filtrelenebilir.','Görev: Her takım bir model seçsin, katlasın ve uçuş yarışması yapsın.']
 ];
+const VALS=[100,200,300,400,500,600,700,800,900,1000];
+const EXTRA=[
+ [['Kuşlar uzun yolculuklarda neden "V" şeklinde uçar?',['Enerji harcamamak için','Kavga etmemek için','Güneşten korunmak için'],0,'Öndeki kuşun kanadı havayı kaldırır, arkadakiler daha az yorulur. Sırayla öne geçerler.'],
+  ['Hangi hayvan memeli olduğu halde gerçekten uçabilir?',['Penguen','Yarasa','Uçan balık'],1,'Yarasalar uçabilen tek memelidir. Uçan balık sadece süzülür.'],
+  ['Arı kuşu kanatlarını saniyede yaklaşık kaç kez çırpar?',['5 kez','50 kez','500 kez'],1,'Bu sayede havada asılı durabilir, hatta geri geri uçabilir!']],
+ [['Uçaktaki "kara kutu" ne işe yarar?',['Uçuş bilgilerini kaydeder','Yemekleri sıcak tutar','Motorları çalıştırır'],0,'Hızı, yüksekliği ve kokpitteki konuşmaları kaydeder.'],
+  ['Uçaklar kalkışı neden genelde rüzgâra karşı yapar?',['Daha kısa yolda kalksın diye','Yolcular sallanmasın diye','Yakıt dökülmesin diye'],0,'Karşıdan gelen rüzgâr kanatlara daha çok hava çarptırır, uçak erken havalanır.'],
+  ['Dünyanın en büyük yolcu uçağı hangisidir?',['Boeing 737','Cessna 172','Airbus A380'],2,'İki katlıdır ve 800\'den fazla yolcu alabilir.']],
+ [['Güneş Sistemi\'nin en büyük gezegeni hangisidir?',['Merkür','Jüpiter','Dünya'],1,'İçine 1000\'den fazla Dünya sığabilir!'],
+  ['Ay\'daki ayak izleri neden milyonlarca yıl silinmez?',['Rüzgâr ve yağmur yok','Toprağı çok yapışkan','Her yer buzla kaplı'],0,'Ay\'da hava olmadığı için izleri silecek bir şey yok.'],
+  ['Güneş\'in ışığı Dünya\'ya ne kadar sürede ulaşır?',['8 saniyede','8 dakikada','8 saatte'],1,'Yani gördüğümüz Güneş, 8 dakika önceki hâlidir!']],
+ [['Uzaya çıkan ilk insan kimdir?',['Yuri Gagarin','Neil Armstrong','Alper Gezeravcı'],0,'1961\'de uzayda yaklaşık 108 dakika kaldı.'],
+  ['Ay\'a ilk ayak basan insan kimdir?',['Buzz Aldrin','Neil Armstrong','Yuri Gagarin'],1,'1969\'da indi. Hemen ardından ayak basan Buzz Aldrin\'di.'],
+  ['Kendi tasarladığı uçakla uçan ilk Türk havacı kimdir?',['Sabiha Gökçen','Hezarfen Ahmed','Vecihi Hürkuş'],2,'1925\'te kendi yaptığı Vecihi K-VI uçağıyla uçtu.']],
+ [['Uçak inerken kulaklarımız neden tıkanır?',['Hava basıncı değişir','Motor çok gürültülü','Kemer çok sıkı'],0,'Yutkunmak ya da sakız çiğnemek kulakları açar.'],
+  ['Bir yolcu uçağı saatte yaklaşık kaç km hızla uçar?',['90 km','900 km','9000 km'],1,'Otoyoldaki bir arabadan yaklaşık 8 kat hızlı!'],
+  ['Uçak penceresinin altındaki minik delik ne işe yarar?',['Camdaki basıncı dengeler','Pilotu duymaya yarar','Dışarının kokusunu alır'],0,'Camlar arasındaki basıncı dengeler ve camın buğulanmasını önler.']]
+];
+EXTRA.forEach((a,i)=>CATS[i].q.push(...a));
+const HIST=[
+ [['500 yıl önce kuşları inceleyip uçan makine çizimleri yapan ünlü mucit kimdir?',['Leonardo da Vinci','Galileo Galilei','Kristof Kolomb'],0,'Kanat çırpan makinesinin çizimleri bugün hâlâ duruyor.'],
+  ['Kanatlarla binlerce kez süzülen, "planör kralı" denen Alman havacı kimdir?',['Albert Einstein','Otto Lilienthal','Karl Benz'],1,'Wright kardeşler onun çalışmalarından ilham aldı.'],
+  ['İlk sıcak hava balonunu uçuran ünlü kardeşler kimlerdir?',['Wright kardeşler','Grimm kardeşler','Montgolfier kardeşler'],2,'1783\'te Fransa\'da. İlk yolcuları bir koyun, bir ördek ve bir horozdu!']],
+ [['Ses hızından hızlı uçan ünlü yolcu uçağı hangisidir?',['Concorde','Boeing 737','Airbus A320'],0,'Londra\'dan New York\'a yaklaşık 3,5 saatte uçuyordu.'],
+  ['"Jumbo Jet" lakaplı dev yolcu uçağı hangisidir?',['Cessna 172','Boeing 747','Concorde'],1,'1970\'te yolcu taşımaya başladı ve uçak yolculuğunu herkes için ucuzlattı.'],
+  ['Wright kardeşlerin ilk uçağının adı neydi?',['Concorde','Spitfire','Flyer'],2,'Bugün Washington\'daki Hava ve Uzay Müzesi\'nde sergileniyor.']],
+ [['Uzaya gönderilen ilk yapay uydu hangisidir?',['Sputnik 1','Hubble','Apollo 11'],0,'1957\'de fırlatıldı, plaj topu büyüklüğündeydi ve "bip bip" diye sinyal yolladı.'],
+  ['Dünya\'nın etrafında dönen ilk canlılardan olan ünlü köpeğin adı nedir?',['Karabaş','Laika','Pamuk'],1,'1957\'de Sputnik 2 ile uzaya gitti.'],
+  ['İnsanları Ay\'a indiren ünlü görevin adı nedir?',['Sputnik 1','Vostok 1','Apollo 11'],2,'1969\'da yaklaşık 600 milyon kişi Ay inişini televizyondan izledi.']],
+ [['Atlantik Okyanusu\'nu tek başına uçarak geçen ilk kadın pilot kimdir?',['Amelia Earhart','Sabiha Gökçen','Marie Curie'],0,'1932\'de yaklaşık 15 saatte geçti.'],
+  ['1927\'de Atlantik\'i durmadan ve tek başına uçarak geçen ilk pilot kimdir?',['Chuck Yeager','Charles Lindbergh','Neil Armstrong'],1,'Uçuşu 33 buçuk saat sürdü, uyumamak için çok zorlandı.'],
+  ['Uzaya giden ilk kadın kimdir?',['Amelia Earhart','Sabiha Gökçen','Valentina Tereşkova'],2,'1963\'te uzayda 3 gün kaldı.']],
+ [['Wright kardeşler uçak yapmadan önce ne iş yapıyordu?',['Bisiklet tamircisiydi','Fırıncıydı','Öğretmendi'],0,'Bisiklet dükkânlarında kazandıkları parayla uçaklarını yaptılar.'],
+  ['Wright kardeşlerin ilk uçuşunda uçak ne kadar yol aldı?',['Yaklaşık 3 kilometre','Yaklaşık 37 metre','Yaklaşık 300 metre'],1,'Bugünkü büyük bir yolcu uçağının boyundan bile kısa!'],
+  ['Atatürk\'ün "İstikbal göklerdedir" sözü ne anlatır?',['Yarın havanın güzel olacağını','Yıldız izlemeyi sevdiğini','Geleceğin havacılıkta olduğunu'],2,'Havacılığın, geleceğin en önemli alanlarından biri olacağını vurgular.']]
+];
+HIST.forEach((a,i)=>CATS[i].q.splice(6,0,...a));
+const TOTAL=CATS.length*VALS.length;
 const SUR={wind:['#2e9be6','Rüzgâr arkadan esti! Bu soruda puanlar 2 katı!'],turb:['#ff5a1f','Türbülans! Kartı seçen takım 50 puan kaybetti.'],fuel:['#2ecc71','Yakıt ikmali! Kartı seçen takıma +100 hediye puan!']};
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -195,13 +233,13 @@ const save=()=>{try{localStorage.setItem('pilotAk2',JSON.stringify(S))}catch(e){
 const col=i=>COLORS[i%COLORS.length];
 function renderTeams(){
  const t=S.teams[S.turn%S.teams.length];
- $('teams').innerHTML=`<div class="turn" style="--c:${col(S.turn)}">${S.used.length>=20?'Oyun bitti! Baş Pilot: <b>'+esc([...S.teams].sort((a,b)=>b.s-a.s)[0].n)+'</b>':'Sıra: <b>'+esc(t.n)+'</b> kart seçiyor'}</div>`+
+ $('teams').innerHTML=`<div class="turn" style="--c:${col(S.turn)}">${S.used.length>=TOTAL?'Oyun bitti! Baş Pilot: <b>'+esc([...S.teams].sort((a,b)=>b.s-a.s)[0].n)+'</b>':'Sıra: <b>'+esc(t.n)+'</b> kart seçiyor'}</div>`+
  S.teams.map((t,i)=>`<div class="tm" style="--c:${col(i)}"><input id="tn${i}" value="${esc(t.n)}" aria-label="Takım adı ${i+1}"><b>${t.s}</b><button data-adj="${i}" data-v="-50" aria-label="50 puan çıkar">−</button><button data-adj="${i}" data-v="50" aria-label="50 puan ekle">+</button></div>`).join('')+
  `<div class="tools"><button id="undo">Geri al</button><button id="addT">+ Takım</button><button id="reset">Yeni oyun</button></div>`;
 }
 function renderBoard(){
  let h=CATS.map(c=>`<div class="cat">${c.n}</div>`).join('');
- for(let r=0;r<4;r++)CATS.forEach((c,ci)=>{const id=ci+'-'+r,u=S.used.includes(id);h+=`<button class="tile${u?' used':''}" data-q="${id}" ${u?'disabled':''} aria-label="${c.n} ${(r+1)*100} puan">${(r+1)*100}</button>`});
+ for(let r=0;r<VALS.length;r++)CATS.forEach((c,ci)=>{const id=ci+'-'+r,u=S.used.includes(id);h+=`<button class="tile${u?' used':''}" data-q="${id}" ${u?'disabled':''} aria-label="${c.n} ${VALS[r]} puan">${VALS[r]}</button>`});
  $('board').innerHTML=h;
 }
 function render(){renderTeams();renderBoard();save()}
@@ -211,7 +249,7 @@ function stopT(){clearInterval(tick);tick=null}
 function startT(){stopT();left=30;$('tmr').textContent=left;$('tmr').classList.remove('low');tick=setInterval(()=>{left--;$('tmr').textContent=Math.max(left,0);if(left<=10)$('tmr').classList.add('low');if(left<=0){stopT();$('tmr').textContent='Kaldır!'}},1000)}
 function openQ(id){
  const[ci,r]=id.split('-').map(Number),q=CATS[ci].q[r],sur=S.sur[id],pk=S.turn%S.teams.length;
- cur={id,pts:(r+1)*100*(sur==='wind'?2:1),q,pk,pre:0,sur};
+ cur={id,pts:VALS[r]*(sur==='wind'?2:1),q,pk,pre:0,sur};
  if(sur==='turb')cur.pre=-50;if(sur==='fuel')cur.pre=100;
  $('sur').innerHTML=sur?`<div class="sur" style="background:${SUR[sur][0]}">${SUR[sur][1]}</div>`:'';
  $('qcat').textContent=CATS[ci].n+' · '+cur.pts+' puan';$('qtext').textContent=q[0];
